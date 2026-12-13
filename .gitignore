@@ -1,0 +1,19 @@
+# 构建产物
+out/
+mxkeysd.exe
+cmd/mxkeysd/rsrc_windows_amd64.syso
+
+# 诊断/临时
+tmpdiag/
+
+# 系统垃圾
+.DS_Store
+
+# 本地配置（含真实 psk，绝不入库）
+config.toml
+
+# 品牌素材（含第三方商标图形，仅本地使用，不入库）
+assets/brand-mark.svg
+assets/brand-mark-white.svg
+assets/brand-mark-1024.png
+assets/tray-64.png

@@ -1,0 +1,34 @@
+# logitech-switcher 配置文件
+# macOS: /Library/Application Support/mxkeysd/config.toml（install 脚本创建；admin 组可直接编辑）
+# Windows: %LOCALAPPDATA%\mxkeysd\config.toml
+
+# 每台机器唯一的名字（日志/仲裁里标识身份）
+name = "win-pc"
+
+# 本机对应的 Easy-Switch 信道（0-based，0=F1）。
+# 留 -1 = 启动时若 MX Keys 正连在本机，自动探测并记住。
+channel = -1
+
+# 触发器: "mouse"(任意鼠标活动, 优先级低) 或 "trackpad"(触控板, 优先级高)
+# macOS 用 trackpad；Windows 用 mouse。旧配置里的 "g102" 等同于 "mouse"。
+trigger = "mouse"
+
+# 认证密钥，所有节点必须一致。生成: openssl rand -hex 16
+psk = "CHANGE_ME"
+
+# 键盘 HID 产品名匹配子串（默认 "MX KEYS"，能匹配 "MX KEYS S"）
+# device_name = "MX KEYS"
+
+# 端口（默认不用改；同机跑多个实例做测试时才需要区分）
+# udp_port = 5357   # 组播发现
+# tcp_port = 5358   # 本机命令端口（各机器可不同，hello 会广播自己端口）
+
+# 组播发现地址；设为 "" 关闭组播（跨 VLAN 时用下面静态 peers 兜底）
+# multicast = "239.23.77.1"
+
+# 静态 peer 兜底（同网段时不需要，组播自动发现）
+# [[peers]]
+# host = "10.0.0.5"
+# port = 5358
+
+# 旧版 [g102] vid/pid 仍被接受但已忽略：触发器不再绑定具体设备。
